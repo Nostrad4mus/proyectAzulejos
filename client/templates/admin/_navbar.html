@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand navbar-light bg-light">
+    <div class="container-fluid">
+        <button class="btn sidebar-toggle">
+            <i class="bi bi-list"></i>
+        </button>
+        
+        <div class="d-flex align-items-center ms-auto">
+            <div class="dropdown">
+                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" 
+                   id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=random&size=40" 
+                         class="rounded-circle me-2" alt="Avatar">
+                    <strong>{{ request.user.username }}</strong>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+                    <li><a class="dropdown-item" href="{% url 'perfil_usuario' %}">
+                        <i class="bi bi-person me-2"></i>Perfil
+                    </a></li>
+                    <li><a class="dropdown-item" href="{% url 'configuracion_usuario' %}">
+                        <i class="bi bi-gear me-2"></i>Configuración
+                    </a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item">
+                                <i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
