@@ -156,7 +156,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Configuración para Render
 if 'RENDER' in os.environ:
     # Directorios para Render
-    STATIC_URL = '/static/'
+    STATIC_URL = 'static/'
     STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
     
     MEDIA_URL = '/media/'

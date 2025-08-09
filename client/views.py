@@ -488,19 +488,6 @@ from django.shortcuts import render
 from django.contrib.admin.views.decorators import staff_member_required
 from .models import Azulejo, RecursoBibliografico, MiembroEquipo, CuentoAnimado, TallerCreativo
 
-@staff_member_required(login_url='/admin/login/')
-def admin_dashboard(request):
-    context = {
-        'azulejos_count': Azulejo.objects.count(),
-        'recursos_count': RecursoBibliografico.objects.count(),
-        'miembros_count': MiembroEquipo.objects.count(),
-        'cuentos_count': CuentoAnimado.objects.count(),
-        'talleres_count': TallerCreativo.objects.count(),
-    }
-    return render(request, 'admin/dashboard.html', context)
-
-
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import JsonResponse

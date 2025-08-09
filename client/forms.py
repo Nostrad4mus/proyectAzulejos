@@ -18,8 +18,6 @@ class AzulejoForm(forms.ModelForm):
             'estilo': forms.Select(attrs={'class': 'form-select'}),
             'epoca': forms.TextInput(attrs={'class': 'form-control'}),
             'ubicacion': forms.TextInput(attrs={'class': 'form-control'}),
-            'imagen_principal': forms.FileInput(attrs={'class': 'form-control'}),
-            'imagen_detalle': forms.FileInput(attrs={'class': 'form-control'}),
             'coleccion': forms.TextInput(attrs={'class': 'form-control'}),
         }
         labels = {
