@@ -156,7 +156,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Configuración para Render
 if 'RENDER' in os.environ:
     # Directorios para Render
-    STATIC_URL = 'static/'
+    STATIC_URL = 'client/static/'
     STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
     
     MEDIA_URL = '/media/'
@@ -167,8 +167,8 @@ if 'RENDER' in os.environ:
     os.makedirs(MEDIA_ROOT, exist_ok=True)
 else:
     # Configuración local de desarrollo
-    STATIC_URL = '/static/'
-    STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+    STATIC_URL = 'client/static/'
+    STATICFILES_DIRS = [os.path.join(BASE_DIR, 'client/static')]
     
     MEDIA_URL = '/media/'
     MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

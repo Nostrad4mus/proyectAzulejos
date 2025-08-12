@@ -220,10 +220,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Manejar eliminación individual
-    document.querySelectorAll('[data-bs-target^="#eliminarAzulejoModal"]').forEach(btn => {
+    document.querySelectorAll('[data-bs-target^="#deleteConfirmModal"]').forEach(btn => {
         btn.addEventListener('click', function() {
-            const azulejoId = this.dataset.bsTarget.replace('#eliminarAzulejoModal', '');
-            document.getElementById('deleteForm').action = `{% url 'eliminar_azulejo' 0 %}`.replace('0', azulejoId);
+            console.log('Entre por aqui')
+            const azulejoId = this.dataset.bsTarget.replace('#deleteConfirmModal', '');
+            console.log(`{% url 'eliminar_azulejo' 0 %}`.replace('0', azulejoId))
+            const deleteForm = document.getElementById('deleteForm')
+            if (deleteForm) {
+                deleteForm.action = `{% url 'eliminar_azulejo' 0 %}`.replace('0', azulejoId);
+            }
         });
     });
     
@@ -299,8 +304,9 @@ document.querySelectorAll('[id^="editarAzulejoModal"], [id^="editarRecursoModal"
 });
 
 // Manejar eliminación individual
-document.querySelectorAll('[data-bs-target^="#eliminarAzulejoModal"], [data-bs-target^="#eliminarRecursoModal"]').forEach(btn => {
+document.querySelectorAll('[data-bs-target^="#deleteConfirmModal"], [data-bs-target^="#eliminarRecursoModal"]').forEach(btn => {
     btn.addEventListener('click', function() {
+            console.log('Entre por aqui')
         const prefix = this.dataset.bsTarget.includes('Azulejo') ? 'azulejo' : 'recurso';
         const id = this.dataset.bsTarget.replace(`#eliminar${prefix.capitalize()}Modal`, '');
         
